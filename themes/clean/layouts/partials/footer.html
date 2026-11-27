@@ -6,7 +6,7 @@
             {{- $social := .Site.Params.Social -}}
             {{- range $platform := $social.config.platforms -}}
                 {{- with $username := ( index $social $platform ) -}}
-                <a title="{{$platform}}" href="{{index $.Site.Data.social.base $platform}}{{$username}}">
+                <a title="{{$platform}}" href="{{index hugo.Data.social.base $platform}}{{$username}}">
                     <span class="icon"><i class>{{- partial "svg/icons" $platform -}}</i></span>
                 </a>
                 {{- end -}}
