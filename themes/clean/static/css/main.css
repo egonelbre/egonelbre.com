@@ -400,3 +400,182 @@ table th {
 table tr:nth-child(even){
 	background-color: #f2f2f2;
 }
+.codeblock {
+	margin: 1em 0;
+}
+.codeblock-title,
+.codefiles label {
+	font-family: monospace;
+	font-size: 0.85em;
+	color: #555;
+}
+.codeblock-title {
+	padding: 0.1em 0.5em;
+	border: 1px solid;
+	border-color: #ddd #ddd transparent;
+	border-radius: 3px 3px 0 0;
+	background: #f6f6f6;
+	display: inline-block;
+}
+.codeblock .highlight {
+	margin-top: 0;
+	border-top-left-radius: 0;
+}
+
+.codefiles {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	grid-template-rows: repeat(var(--files), min-content) 1fr;
+	margin: 1em 0;
+}
+.codefiles input {
+	position: absolute;
+	opacity: 0;
+}
+.codefiles label {
+	grid-column: 1;
+	padding: 0.2em 0.8em 0.2em 0.5em;
+	border-left: 2px solid #ddd;
+	cursor: pointer;
+}
+.codefiles label:hover {
+	background: #f6f6f6;
+}
+.codefiles input:checked + label {
+	border-left-color: #72b5d0;
+	background: #eef6fa;
+	color: #000;
+}
+.codefiles input:focus-visible + label {
+	outline: 2px solid #72b5d0;
+}
+.codefiles-panel {
+	display: none;
+	grid-column: 2;
+	grid-row: 1 / -1;
+	margin-left: 0.5em;
+}
+.codefiles-panel .highlight {
+	margin: 0;
+}
+.codefiles input:checked + label + .codefiles-panel {
+	display: block;
+}
+
+@media only screen and (max-width: 600px) {
+	.codefiles {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.codefiles label {
+		border-left: none;
+		border-bottom: 2px solid #ddd;
+	}
+	.codefiles input:checked + label {
+		border-bottom-color: #72b5d0;
+	}
+	.codefiles-panel {
+		order: 1;
+		width: 100%;
+		margin: 0.3em 0 0;
+	}
+}
+
+.toplink {
+	font-family: monospace;
+	text-align: right;
+	margin: -0.5em 0 1em;
+}
+
+.compare {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1em;
+	width: min(64rem, 96vw);
+	margin: 1em 0 1em calc(50% - min(32rem, 48vw));
+}
+.compare-side {
+	min-width: 0;
+}
+.compare-label {
+	font-variant: small-caps;
+	color: #777;
+	border-bottom: 1px solid #ddd;
+	margin-bottom: 0.5em;
+}
+.compare .codeblock:first-of-type {
+	margin-top: 0;
+}
+.compare-hl {
+	background: #ffe58a;
+	border-radius: 2px;
+	box-shadow: 0 0 0 1px #f0c94a;
+}
+
+@media only screen and (max-width: 800px) {
+	.compare {
+		grid-template-columns: 1fr;
+		width: auto;
+		margin-left: 0;
+	}
+}
+
+.editdemo {
+	margin: 1em 0;
+}
+.editdemo-edits {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 0.5em;
+}
+.editdemo-edits li {
+	padding: 0.1em 0.3em;
+	border-radius: 3px;
+}
+.editdemo-edits label {
+	cursor: pointer;
+}
+.editdemo-controls button {
+	font: inherit;
+	font-size: 0.85em;
+	padding: 0.1em 0.8em;
+	border: 1px solid #ccc;
+	border-radius: 3px;
+	background: #f6f6f6;
+	cursor: pointer;
+}
+.editdemo pre.highlight {
+	margin: 0;
+	padding: 0.5em;
+	white-space: pre;
+	min-height: 3.6em;
+}
+.ed-del {
+	background: #fdd;
+	color: #a33;
+	text-decoration: line-through;
+}
+.ed-ins {
+	background: #dfd;
+	color: #262;
+}
+.ed-pending {
+	text-decoration: underline dotted #72b5d0 2px;
+	text-underline-offset: 3px;
+}
+.ed-caret {
+	border-left: 2px solid #72b5d0;
+	margin: 0 -1px;
+}
+.ed-empty {
+	color: #aaa;
+	font-style: italic;
+}
+.editdemo .ed-hot,
+.editdemo li.ed-hot {
+	outline: 2px solid #f0c94a;
+	background-color: #fff3c4;
+}
+.editdemo .ed-moved.ed-hot {
+	outline-offset: 2px;
+}

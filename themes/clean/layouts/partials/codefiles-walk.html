@@ -1,0 +1,13 @@
+{{- /* Returns paths of all files under .root/.rel, relative to .root. */ -}}
+{{- $out := slice -}}
+{{- range os.ReadDir (path.Join .root .rel) -}}
+	{{- $p := path.Join $.rel .Name -}}
+	{{- if .IsDir -}}
+		{{- range partial "codefiles-walk.html" (dict "root" $.root "rel" $p) -}}
+			{{- $out = $out | append . -}}
+		{{- end -}}
+	{{- else -}}
+		{{- $out = $out | append $p -}}
+	{{- end -}}
+{{- end -}}
+{{- return $out -}}

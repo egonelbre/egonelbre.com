@@ -1,0 +1,47 @@
+{{- /*
+	Side-by-side before/after of two folders, relative to content/:
+		{{< compare before="_code/x/before" after="_code/x/after" map="Old=New old=new" >}}
+	Hovering an identifier highlights it on both sides; map links renamed identifiers.
+*/ -}}
+{{- $map := dict -}}
+{{- range split (.Get "map" | default "") " " -}}
+	{{- with . -}}
+		{{- $kv := split . "=" -}}
+		{{- $map = merge $map (dict (index $kv 0) (index $kv 1)) -}}
+	{{- end -}}
+{{- end -}}
+<div class="compare" data-map="{{ jsonify $map }}">
+{{- range $side := slice "before" "after" }}
+	{{- $dir := path.Join "content" ($.Get $side) }}
+	<div class="compare-side">
+		<div class="compare-label">{{ $side }}</div>
+		{{- range partial "codefiles-walk.html" (dict "root" $dir "rel" "") }}
+		<div class="codeblock">
+			<div class="codeblock-title">{{ . }}</div>
+			{{ transform.Highlight (os.ReadFile (path.Join $dir .)) (strings.TrimPrefix "." (path.Ext .)) "linenos=false" }}
+		</div>
+		{{- end }}
+	</div>
+{{- end }}
+</div>
+{{- if not (.Page.Store.Get "compare-js") }}
+{{- .Page.Store.Set "compare-js" true }}
+<script>
+document.querySelectorAll(".compare").forEach(function(root) {
+	var map = JSON.parse(root.dataset.map || "{}");
+	var key = function(name) { return map[name] || name; };
+	var idents = Array.from(root.querySelectorAll(".chroma span")).filter(function(el) {
+		return /^n/.test(el.className) && el.children.length === 0;
+	});
+	var set = function(name, on) {
+		idents.forEach(function(el) {
+			if (key(el.textContent) === name) el.classList.toggle("compare-hl", on);
+		});
+	};
+	idents.forEach(function(el) {
+		el.addEventListener("mouseenter", function() { set(key(el.textContent), true); });
+		el.addEventListener("mouseleave", function() { set(key(el.textContent), false); });
+	});
+});
+</script>
+{{- end }}

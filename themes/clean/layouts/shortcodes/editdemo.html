@@ -1,0 +1,89 @@
+{{- /*
+	Interactive view of edits in original-source offsets. Inner content is JSON:
+		{"src": "...", "from": "a.go", "to": "b.go",
+		 "edits": [{"type": "delete|replace|insert", "start": 0, "end": 0, "text": "...", "label": "..."}],
+		 "move": {"start": 0, "end": 0, "label": "..."}}
+*/ -}}
+<div class="editdemo" data-demo="{{ jsonify (transform.Unmarshal .Inner) }}">
+	<div class="editdemo-controls">
+		<ul class="editdemo-edits"></ul>
+		<button type="button" data-all="true">apply all</button>
+		<button type="button" data-all="false">reset</button>
+	</div>
+	<div class="editdemo-files">
+		<div class="codeblock"><div class="codeblock-title editdemo-from"></div><pre class="highlight editdemo-src"></pre></div>
+		<div class="codeblock"><div class="codeblock-title editdemo-to"></div><pre class="highlight editdemo-dst"></pre></div>
+	</div>
+</div>
+{{- if not (.Page.Store.Get "editdemo-js") }}
+{{- .Page.Store.Set "editdemo-js" true }}
+<script>
+document.querySelectorAll(".editdemo").forEach(function(root) {
+	var d = JSON.parse(root.dataset.demo), src = d.src;
+	var esc = function(s) { return s.replace(/[&<>]/g, function(c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]; }); };
+	var edits = d.edits.map(function(e, i) { e.id = i; e.end = e.end == null ? e.start : e.end; return e; })
+		.sort(function(a, b) { return a.start - b.start; });
+	var move = d.move; move.id = "move"; move.type = "move";
+	var all = edits.concat([move]);
+	var hot = null;
+
+	function mark(e, cls, text) {
+		return '<span class="ed ' + cls + '" data-e="' + e.id + '">' + esc(text) + "</span>";
+	}
+	// Applies the enabled edits inside [start,end) in one pass over the original text.
+	function render(start, end) {
+		var out = "", pos = start;
+		edits.forEach(function(e) {
+			if (e.start < start || e.end > end) return;
+			out += esc(src.slice(pos, e.start));
+			var old = src.slice(e.start, e.end);
+			if (e.type === "insert") out += e.on ? mark(e, "ed-ins", e.text) : mark(e, "ed-caret", "");
+			if (e.type === "delete") out += mark(e, e.on ? "ed-del" : "ed-pending", old);
+			if (e.type === "replace") out += e.on ? mark(e, "ed-del", old) + mark(e, "ed-ins", e.text) : mark(e, "ed-pending", old);
+			pos = e.end;
+		});
+		return out + esc(src.slice(pos, end));
+	}
+	function update() {
+		var inner = render(move.start, move.end);
+		var before = esc(src.slice(0, move.start)), after = esc(src.slice(move.end));
+		root.querySelector(".editdemo-src").innerHTML = move.on
+			? before + mark(move, "ed-del", src.slice(move.start, move.end)) + after
+			: before + inner + after;
+		root.querySelector(".editdemo-dst").innerHTML = move.on
+			? '<span class="ed ed-moved" data-e="move">' + inner + "</span>"
+			: '<span class="ed-empty">(new file)</span>';
+		root.querySelectorAll("[data-e]").forEach(function(el) {
+			el.classList.toggle("ed-hot", el.dataset.e === hot);
+		});
+	}
+
+	root.querySelector(".editdemo-from").textContent = d.from;
+	root.querySelector(".editdemo-to").textContent = d.to;
+	var ul = root.querySelector(".editdemo-edits");
+	all.forEach(function(e) {
+		var op = e.type === "insert" ? "insert " + e.start
+			: e.type + " [" + e.start + "," + e.end + ")" + (e.type === "move" ? " → " + d.to : "");
+		var li = document.createElement("li");
+		li.dataset.e = e.id;
+		li.innerHTML = '<label><input type="checkbox"> <code>' + esc(op) + "</code> " + esc(e.label) + "</label>";
+		li.querySelector("input").addEventListener("change", function(ev) { e.on = ev.target.checked; update(); });
+		ul.appendChild(li);
+	});
+	root.querySelectorAll("button").forEach(function(b) {
+		b.addEventListener("click", function() {
+			var on = b.dataset.all === "true";
+			all.forEach(function(e) { e.on = on; });
+			ul.querySelectorAll("input").forEach(function(c) { c.checked = on; });
+			update();
+		});
+	});
+	root.addEventListener("mouseover", function(ev) {
+		var el = ev.target.closest("[data-e]");
+		var next = el ? el.dataset.e : null;
+		if (next !== hot) { hot = next; update(); }
+	});
+	update();
+});
+</script>
+{{- end }}

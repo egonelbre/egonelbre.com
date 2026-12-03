@@ -1,0 +1,6 @@
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- with .Attributes.title -}}
+<div class="codeblock"><div class="codeblock-title">{{ . }}</div>{{ $result.Wrapped }}</div>
+{{- else -}}
+{{ $result.Wrapped }}
+{{- end -}}

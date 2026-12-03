@@ -6,6 +6,7 @@
 		{{ partial "share" . }}
 		<h1 class="title">{{with .Params.OverrideTitle}}{{.}}{{else}}{{ .Title }}{{end}}{{ if .Draft }} ::Draft{{ end }}</h1>
 		{{with .Params.subtitle}}<h2>{{.}}</h2>{{end}}
+		{{with .Params.link}}<div class="toplink"><a href="{{.}}">{{ strings.TrimPrefix "https://" . }}</a></div>{{end}}
 
 		{{ with .Params.notes }}
 		<header>

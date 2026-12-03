@@ -1,0 +1,19 @@
+{{- /*
+	Tabbed code view of every file in a folder, relative to content/:
+		{{< codefiles "_code/gorelo/app" >}}
+		{{< codefiles "_code/gorelo/app" "main.go" >}}   (opens main.go first)
+*/ -}}
+{{- $dir := path.Join "content" (.Get 0) -}}
+{{- $files := partial "codefiles-walk.html" (dict "root" $dir "rel" "") -}}
+{{- $default := .Get 1 | default (index $files 0) -}}
+{{- if not (in $files $default) -}}
+	{{- errorf "codefiles: %q not found in %s (%s)" $default $dir .Position -}}
+{{- end -}}
+{{- $id := printf "codefiles-%d" .Ordinal -}}
+<div class="codefiles" style="--files: {{ len $files }}">
+{{- range $i, $f := $files }}
+<input type="radio" name="{{ $id }}" id="{{ $id }}-{{ $i }}"{{ if eq $f $default }} checked{{ end }}>
+<label for="{{ $id }}-{{ $i }}">{{ $f }}</label>
+<div class="codefiles-panel">{{ transform.Highlight (os.ReadFile (path.Join $dir $f)) (strings.TrimPrefix "." (path.Ext $f)) }}</div>
+{{- end }}
+</div>
