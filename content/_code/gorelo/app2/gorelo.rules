@@ -1,0 +1,51 @@
+# Each group moves declarations to a new subpackage and renames
+# private identifiers to exported ones so they're accessible
+# across packages.
+
+# --- server package ---
+
+server/server.go <-
+    Server
+    serverOptions=Options
+    newServer=New
+
+# Server methods follow automatically.
+# Options fields are set by main.go, outside the new packages,
+# so they need to be exported as well.
+# handleRequest is private and used only internally,
+# but it calls db.queryRow across the new package boundary,
+# so it needs to be exported too.
+
+server/server.go <-
+    Server#handleRequest=HandleRequest
+    Server#opts=Opts
+    serverOptions#addr=Addr
+    serverOptions#maxConn=MaxConn
+
+# --- db package ---
+
+db/db.go <-
+    DB
+    dbOptions=Options
+    newDB=New
+
+db/db.go <-
+    DB#queryRow=QueryRow
+    DB#runMigrations=RunMigrations
+    DB#opts=Opts
+    dbOptions#dsn=DSN
+    dbOptions#maxIdle=MaxIdle
+
+# --- service package ---
+
+service/service.go <-
+    Service
+    serviceOptions=Options
+    newService=New
+
+service/service.go <-
+    Service#processJob=ProcessJob
+    Service#opts=Opts
+    Service#server=Server
+    serviceOptions#workers=Workers
+    serviceOptions#retries=Retries
