@@ -16,6 +16,27 @@
 
 		<div class="content">{{ partial "anchor" .Content }}</div>
 
+		{{- if ge (len (findRE "<li>" .TableOfContents)) 3 }}
+		<aside class="toc-side">
+			<div class="toc-side-title">Contents</div>
+			{{ .TableOfContents }}
+		</aside>
+		<script>
+		(function() {
+			// highlight the section that is currently being read
+			var links = document.querySelectorAll(".toc-side a");
+			var heads = Array.from(links, function(a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+			function update() {
+				var current = 0;
+				heads.forEach(function(h, i) { if (h && h.getBoundingClientRect().top < 120) current = i; });
+				links.forEach(function(a, i) { a.classList.toggle("active", i === current); });
+			}
+			addEventListener("scroll", update, {passive: true});
+			update();
+		})();
+		</script>
+		{{- end }}
+
 		<footer>
 			{{ if .Params.tags }}<div class="tags">{{ partial "tags" .Params.tags }}</div>{{ end }}
 			{{ if (not .Date.IsZero) }}<div class="date">{{.Date.Format "Jan 2006"}}</div>{{ end }}

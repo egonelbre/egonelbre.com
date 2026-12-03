@@ -11,6 +11,7 @@
 
 	{{ template "_internal/opengraph.html" . }}
 
+	<link rel="preload" href="{{ "fonts/Charis-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="{{ "css/syntax.css" | relURL }}">
 	<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
 	{{- range .Site.Params.Assets.customCSS -}}
@@ -20,6 +21,7 @@
 	<link rel="shortcut icon" href="/favicon.png">
 	<link rel="canonical" href="{{ .Permalink }}">
 	<meta name="msapplication-TileColor" content="#ffffff">
-	<meta name="theme-color" content="#ffffff">
+	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#1b1c1e" media="(prefers-color-scheme: dark)">
 </head>
 <body>
