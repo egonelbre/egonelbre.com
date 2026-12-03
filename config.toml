@@ -1,6 +1,7 @@
 baseURL = "https://egonelbre.com"
 locale = "en-us"
 title = "Egon Elbre"
+params.description = "Writing on programming, Go, performance and software design."
 canonifyURLs = false
 theme = "clean"
 
@@ -11,7 +12,7 @@ pygmentsCodeFences = true
 pygmentsUseClasses = true
 pygmentsoptions = "linenos=true"
 
-copyright = "Egon Elbre 2019"
+copyright = "Egon Elbre"
 disqusShortname = ""
 
 pluralizeListTitles = false

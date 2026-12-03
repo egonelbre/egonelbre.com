@@ -5,13 +5,16 @@
 
 	<title>{{ .Title }} {{ if not .IsHome }}| {{ .Site.Title }}{{end}}</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	{{- with or .Description .Params.summary .Summary .Site.Params.description }}
+	<meta name="description" content="{{ . | plainify | strings.TrimSpace | truncate 160 }}">
+	{{- end }}
 
 	{{ $site := .Site -}}
 	{{ if .Site.Params.rss }}{{ with $rss := .OutputFormats.Get "RSS" }}<link href="{{ $rss.RelPermalink }}" rel="alternate" type="application/rss+xml" title="{{ $site.Title }}" />{{ end }}{{ end }}
 
 	{{ template "_internal/opengraph.html" . }}
 
-	<link rel="preload" href="{{ "fonts/Charis-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="{{ "fonts/ElbreText-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="{{ "css/syntax.css" | relURL }}">
 	<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
 	{{- range .Site.Params.Assets.customCSS -}}

@@ -1,8 +1,8 @@
-/* Charis by SIL and Lyth Mono, both under the SIL Open Font License, see /fonts/ */
-@font-face { font-family: "Charis"; src: url("../fonts/Charis-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Charis"; src: url("../fonts/Charis-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Charis"; src: url("../fonts/Charis-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Charis"; src: url("../fonts/Charis-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Elbre Text (a subset of Charis by SIL) and Lyth Mono, both under the SIL Open Font License, see /fonts/ */
+@font-face { font-family: "Elbre Text"; src: url("../fonts/ElbreText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Elbre Text"; src: url("../fonts/ElbreText-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Elbre Text"; src: url("../fonts/ElbreText-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Elbre Text"; src: url("../fonts/ElbreText-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lyth Mono"; src: url("../fonts/LythMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lyth Mono"; src: url("../fonts/LythMono-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
@@ -81,7 +81,7 @@
 }
 
 html {
-	font-family: Charis, Charter, "Bitstream Charter", serif;
+	font-family: "Elbre Text", Charter, "Bitstream Charter", serif;
 	font-weight: 400;
 	font-size: 1.2em;
 	line-height: 1.45;
@@ -102,7 +102,7 @@ html {
 }
 
 header, h1, h2, h3, h4, h5, h6, .header {
-	font-family: Charis, Charter, "Bitstream Charter", serif;
+	font-family: "Elbre Text", Charter, "Bitstream Charter", serif;
 }
 h1, h2, h3, h4, h5, h6 {
 	line-height: 1.25;
@@ -612,7 +612,7 @@ table tr:nth-child(even){
 	min-width: 0;
 }
 .compare-label {
-	font-family: Charis, serif;
+	font-family: "Elbre Text", serif;
 	font-variant-caps: all-small-caps;
 	letter-spacing: 0.06em;
 	color: var(--fg-faint);
@@ -768,4 +768,23 @@ table tr:nth-child(even){
 	background: none;
 	padding: 0;
 	font-size: 0.9em;
+}
+
+/* code inside headings keeps the heading's look */
+h1 code, h2 code, h3 code, h4 code,
+h1 code:not(pre code), h2 code:not(pre code), h3 code:not(pre code), h4 code:not(pre code) {
+	background: none;
+	padding: 0;
+	font-size: 0.9em;
+}
+
+/* with the side column, keep comparisons inside the text column */
+@media only screen and (min-width: 1200px) {
+	.compare {
+		width: auto;
+		margin: 1em 0;
+	}
+	.compare .highlight {
+		font-size: 0.72em;
+	}
 }
