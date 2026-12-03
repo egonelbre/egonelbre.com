@@ -4,7 +4,7 @@ title = "Egon Elbre"
 canonifyURLs = false
 theme = "clean"
 
-pagination.pagerSize = 20
+pagination.pagerSize = 100
 
 pygmentsCodefencesGuessSyntax = true
 pygmentsCodeFences = true
