@@ -17,10 +17,10 @@ server/server.go <-
 # so it needs to be exported too.
 
 server/server.go <-
-    Server#handleRequest=HandleRequest
-    Server#opts=Opts
-    serverOptions#addr=Addr
-    serverOptions#maxConn=MaxConn
+    Server.handleRequest=HandleRequest
+    Server.opts=Opts
+    serverOptions.addr=Addr
+    serverOptions.maxConn=MaxConn
 
 # --- db package ---
 
@@ -30,11 +30,11 @@ db/db.go <-
     newDB=New
 
 db/db.go <-
-    DB#queryRow=QueryRow
-    DB#runMigrations=RunMigrations
-    DB#opts=Opts
-    dbOptions#dsn=DSN
-    dbOptions#maxIdle=MaxIdle
+    DB.queryRow=QueryRow
+    DB.runMigrations=RunMigrations
+    DB.opts=Opts
+    dbOptions.dsn=DSN
+    dbOptions.maxIdle=MaxIdle
 
 # --- service package ---
 
@@ -44,8 +44,8 @@ service/service.go <-
     newService=New
 
 service/service.go <-
-    Service#processJob=ProcessJob
-    Service#opts=Opts
-    Service#server=Server
-    serviceOptions#workers=Workers
-    serviceOptions#retries=Retries
+    Service.processJob=ProcessJob
+    Service.opts=Opts
+    Service.server=Server
+    serviceOptions.workers=Workers
+    serviceOptions.retries=Retries
