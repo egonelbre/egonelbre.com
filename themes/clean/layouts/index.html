@@ -3,7 +3,7 @@
 
 <div class="center">
 	<article>
-		{{ $paginator := .Paginate (where .Site.RegularPages "Section" "writing") }}
+		{{ $paginator := .Paginate (where .Site.RegularPages "Section" "in" (slice "writing" "projects")) }}
 		<h1>Writing</h1>
 		<ul class="toc">
 			{{ range sort .Paginator.Pages }}
