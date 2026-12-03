@@ -19,7 +19,7 @@ The most important part of programming is that you cannot do everything at once.
 
 The question is -- how do we pick the pieces we develop? How do we ensure that our mind and feeling doesn’t wander around?
 
-## Understanding Value
+## Understanding value
 
 I covered some of the aspects of understanding value already in Value in Software.
 
@@ -67,7 +67,7 @@ The code usually will reflect this as well. Since these are the things we implem
 
 It’s important to figure out what is more valuable than something else; otherwise, we may end up back with Analysis Paralysis. Even, if we later discover we were wrong, it’s essential for figuring out what to do.
 
-## The Simplified Process
+## The simplified process
 
 [_Christopher Alexander in “The Process of Creating Life”_](https://en.wikipedia.org/wiki/The_Nature_of_Order) _describes a fundamental process, how life and things we consider living, evolve. The process of creating complex structures, like software, does not differ._
 
@@ -75,7 +75,7 @@ _However, it’s hard to describe “The Fundamental Differentiating Process” 
 
 _The following is a simplification of the “Fundamental Process” combined with concepts from “The Timeless Way of Building”. It loses some of its generality and beauty in favor of pragmatic concerns. While the following is very useful, it’s not the whole story._
 
-### Structure Follows Value
+### Structure follows value
 
 We dedicated a lot of time explaining what Value is and why it is important. To ensure that we build something of value, we need to understand the value it provides and how it provides it. The better we can distinguish value, the better we can make decisions.
 

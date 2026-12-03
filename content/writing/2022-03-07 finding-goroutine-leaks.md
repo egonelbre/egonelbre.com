@@ -10,7 +10,7 @@ A leaked goroutine at the end of a test can indicate several problems. Let's
 first, take a look at the most common ones before tackling an approach to
 finding them.
 
-## Problem: Deadlock
+## Problem: deadlock
 
 First, we can have a goroutine that is blocked. As an example:
 
@@ -42,7 +42,7 @@ func LeakySumSquares(ctx context.Context, data []int) (total int, err error) {
 In this case, when the context is cancelled, the goroutines might end up
 leaking.
 
-## Problem: Leaked Resource
+## Problem: leaked resource
 
 Many times different services, connections, or databases have an internal
 goroutine used for async processing. A leaked goroutine can show such leaks.
@@ -88,7 +88,7 @@ func (conn *Conn) Close() {
 Even if the main loop is properly handled, the `conn.handle(msg)` could become
 deadlocked in other ways.
 
-## Problem: Lazy Closing Order
+## Problem: lazy closing order
 
 Even if all the goroutines terminate, there can still be order problems with
 regard to resource usage. For example, you could end up depending on a

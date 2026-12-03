@@ -50,7 +50,7 @@ My first recommendations would be:
 2. [“Clean Code”](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) by Robert Martin
 3. [“The Practice of Programming”](https://www.amazon.com/Practice-Programming-Addison-Wesley-Professional-Computing/dp/020161586X) by Brian Kernighan and Rob Pike
 
-## Reading Code
+## Reading code
 
 To me this is weird, we spend all our time writing code and rarely read unrelated code. Read different projects written in different languages by different people. It’s easy to get into a echo chamber of doing things, the only way out, is to get out of your comfort zone.
 
@@ -76,7 +76,7 @@ History of a paradigm can be more enlightening than the paradigm description on 
 
 Note, there’s also a lot to learn from the process of seeing code being written. The end result often hides many mistakes, error and changes. I would recommend [Per Vognsen](https://www.youtube.com/user/pervognsen), [Sean Barret](https://www.youtube.com/user/silverspaceship/videos), [Casey Muratori](https://www.youtube.com/user/handmadeheroarchive) and [Jonathan Blow](https://www.youtube.com/channel/UCCuoqzrsHlwv1YyPKLuMDUQ).
 
-## Code Review
+## Code review
 
 Taking time to read some irrelevant code can be hard to justify at work. However, there is a great way to do that at work. Yes, code-reviews. It’s also quite effective in preventing bugs, but there are few other interesting aspects in code-review.
 
@@ -122,7 +122,7 @@ The step-by-step guide:
 
 If others can’t follow you or you keep forgetting what something meant then the relations are probably too complicated and it might be possible to make them clearer.
 
-## Exercise: Infinite Possibilities
+## Exercise: infinite possibilities
 
 A good beginner thing is to write one code-example in 10+ different ways. Take a simple thing such as “converting between temperatures”. Then try to analyze what are the pros-cons of each approach. Also try to use different language.
 
@@ -130,7 +130,7 @@ Count it as a separate solution when it has different pros/cons list from others
 
 The goal is not to find as many solutions as possible, but rather to explore the design space as widely as possible.
 
-## Exercise: Cut the Red Wire
+## Exercise: cut the red wire
 
 It’s interesting to notice how our tools end up influencing how we write code and how we offload our mental activity to tools. IDE-s being a shining example of this.
 

@@ -43,7 +43,7 @@ Definitions can give awful impressions, to the extent that they can hinder under
 
 _I try my best to be historically accurate and communicate the ideas, but since there’s a lot of it, I’m bound to make mistakes ... So, corrections are always welcome._
 
-### The Vision
+### The vision
 
 There were two central motivations for OOP:
 

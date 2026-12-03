@@ -51,7 +51,7 @@ _Sure, in practice the border between “implementation” and “paradigm” is
 
 Obviously, there isn’t a best way to think about everything, it would be absurd, but there are several different ways. These different ways of organizing our thinking gives arise to the [paradigms we have](https://en.wikipedia.org/wiki/Programming_paradigm)  --  dataflow, logic, constraint-based, imperative, functional, data-oriented, object-oriented, class-oriented, role-oriented to name a few. It should be obvious that these are not mutually exclusive and that there are some yet to be invented.
 
-## Languages and Paradigms
+## Languages and paradigms
 
 Now that we have separated _paradigm_ from _implementation_ it’s interesting to think, what does question “Is Go an Object Oriented Language?” mean. Or how multi-paradigm languages, such as C++, relate to these.
 

@@ -37,7 +37,7 @@ We know and feel when something is valuable to us, and we can empathize when som
 
 {{< figure src="/_images/value/context.jpg" >}}
 
-## The Context
+## The context
 
 However, understanding Value is not that easy. We must always bear in mind that the value of something possesses is tied to the context.
 

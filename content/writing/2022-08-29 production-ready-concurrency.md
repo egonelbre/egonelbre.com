@@ -29,11 +29,11 @@ The guide is split into three parts, each with a different purpose. First, we'll
 Before we start, I should mention that many of these recommendations will have conditions where they are not the best choice. The main situations are going to be performance and prototyping.
 
 
-## Rules of Thumb
+## Rules of thumb
 
 There are a few rules that direct you to implement things correctly and avoid many mistakes. As previously mentioned, they don't apply everywhere, but you definitely should have a good reason not to follow these.
 
-### Avoid Concurrency
+### Avoid concurrency
 
 I've seen many times people using concurrency where you should not use it. It should go without saying, don't add concurrency unless you have a good reason.
 
@@ -59,7 +59,7 @@ The concurrency here is entirely unnecessary, but I've seen this exact code in a
 
 People also add concurrency because they think it will speed up their program. In a production environment, you are handling many concurrent requests anyways, so making one part concurrent doesn't necessarily make the whole system faster.
 
-### Prefer Synchronous API
+### Prefer synchronous API
 
 A friend of the previous rule is to prefer synchronous API. As mentioned, non-concurrent code is usually shorter and easier to test and debug.
 
@@ -399,7 +399,7 @@ There's an excellent article "[Profiler labels in Go](https://rakyll.org/profile
 
 
 
-## Concurrency Primitives
+## Concurrency primitives
 
 When it comes to writing production code, it's a bad idea to use some concurrency primitives directly in your code. They can be error-prone and make code much harder to reason about.
 
@@ -422,7 +422,7 @@ However, many others are useful when used for implementing your custom primitive
 If you are surprised that `chan` and `go func() {` are so low on the list, we'll show how people make tiny mistakes with them.
 
 
-### Common Mistake #1: `go func()`
+### Common mistake #1: `go func()`
 
 ``` go
 func (server *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -973,7 +973,7 @@ err := Concurrently(
 )
 ```
 
-### Protecting State
+### Protecting state
 
 Similarly, we quite often need to protect the state when concurrently modifying it. We've seen how `sync.Mutex` is sometimes error-prone and doesn't consider context cancellation. Let's write a helper for such a scenario.
 

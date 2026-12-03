@@ -12,7 +12,7 @@ How do we track and figure out those leaks?
 
 Fortunately, there's an approach to finding common resource leaks that we’ll explore below.
 
-## Problem: Connection Leak
+## Problem: connection leak
 
 Let's take a simple example that involves a TCP client. Of course, it applies to other protocols, such as GRPC, database, or HTTP. We'll omit the communication implementation because it's irrelevant to the problem.
 
@@ -68,7 +68,7 @@ func ExampleDial(ctx context.Context) error {
 
 Notice if we fail to dial the second client, we have forgotten to close the source connection.
 
-## Problem: File Leak
+## Problem: file leak
 
 Another common resource management mistake is a file leak.
 
@@ -91,7 +91,7 @@ func ExampleFile(ctx context.Context, fs fs.FS) error {
 }
 ```
 
-## Tracking Resources
+## Tracking resources
 
 How do we track and figure out those leaks? One thing we can do is to keep track of every single open file and connection and ensure that everything is closed when the tests finish.
 

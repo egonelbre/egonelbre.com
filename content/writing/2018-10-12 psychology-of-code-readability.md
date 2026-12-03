@@ -15,7 +15,7 @@ What makes some piece of code more readable than another? It’s one thing to sa
 
 ---
 
-## Psychology Primer
+## Psychology primer
 
 As any programmer knows we have limited capacity to think about things. This is our [**working memory limit**](https://en.wikipedia.org/wiki/Working_memory#Capacity). There’s an old myth going around that we can hold 7±2 objects in our head. It is known as [“The Magical Number Seven”](https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two) and it isn’t entirely accurate. This number has been refined to 4±1 and some even suggest there isn’t a limit, but [rather a degradation of ideas over time](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2974097/). For all intents and purposes we can assume that we have a small number of ideas we can process in our head at a given time. The exact number isn’t that important.
 

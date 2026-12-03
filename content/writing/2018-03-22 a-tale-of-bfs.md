@@ -194,7 +194,7 @@ When we are not getting any performance gain, this means that the bottleneck is 
 
 Try the latest version of your compiler. In some cases, waiting 6 months for the next release might be sufficient to make your code faster. Using the tip, made the code ~10% faster.
 
-### Try disabling Garbage Collection
+### Try disabling garbage collection
 
 In some cases it’s possible to completely disable GC and run that in production. However, even if it’s not, measurements from disabling GC can give an indication how much benefit you may gain from optimizing for GC.
 
@@ -363,7 +363,7 @@ Maybe we can skip most of those IsSet altogether by collecting together all neig
 
 This ended up horribly, because on each level we have 10x more neighbors, and sorting that takes significantly more time. For a very sparse graph, it might be a better idea.
 
-### Cuckoo and Bloom Filter
+### Cuckoo and Bloom filter
 
 One common solution when checking something is slow, is to put a cuckoo or bloom filter in front of it.
 
@@ -416,7 +416,7 @@ There are of course many ways to unroll. You could pick 8 at a time and then do 
 
 For my Windows computer the best results were for unrolling 4 at a time, so I rolled with that solution.
 
-## Noise in the Machines
+## Noise in the machines
 
 While Seth Bromberger was testing the last result on the big machine, he noticed a huge difference between runs on the big machine:
 

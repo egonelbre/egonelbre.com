@@ -22,7 +22,7 @@ For anyone adventuring to using atomics and mutexes, I highly recommend [The Lit
 
 For more advanced algorithms I don’t know a better resource than the awesome [Dmitry Vyukov](https://github.com/dvyukov/) [http://www.1024cores.net/](http://www.1024cores.net/). He has explanations on lockfreedom, waitfreedom, HPC among many others.
 
-## First Try
+## First try
 
 While I went to sleep [Seth Bromberger](http://www.bromberger.com/) and #performance started working on the parallel version of the code.
 
@@ -108,7 +108,7 @@ So, we managed to make the code over 10x slower.
 
 Also, did you notice the bug? It’s probably the second most common non-obvious mistake after a data-race.
 
-### Atomic Contains and Add
+### Atomic contains and add
 
 Effectively, the bug is here.
 

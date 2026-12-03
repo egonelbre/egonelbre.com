@@ -114,7 +114,7 @@ There are other packages that could be more performant, but it’s not a vital p
 
 Now the question is, how do we write the code. Just writing `fields["Alpha"].Add(fields["Beta"])` , wouldn’t work since we only handle things that have specific type.
 
-## Type-Switch
+## Type switch
 
 I guess the brute-force implementation could use a type-switch to do this:
 
@@ -166,7 +166,7 @@ There’s a variation for this type-switch. Instead of using concrete type in `A
 func (a *Uint) Add(b Field) Field { ...
 ```
 
-## Type-Map
+## Type map
 
 We can avoid some of the boilerplate by using a type-map, which creates a mapping from types to a function:
 

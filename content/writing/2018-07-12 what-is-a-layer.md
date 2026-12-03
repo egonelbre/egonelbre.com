@@ -31,7 +31,7 @@ _Before proceeding I recommend to think about it a little, because I’m interes
 
 {{< figure src="/_images/what-is-layer/simplified.jpg" >}}
 
-## Fuzzy Layers
+## Fuzzy layers
 
 My first realization was that there really isn’t a fixed line between layers. It is something which is chosen by a programmer. There is always a gradient from one layer to another. For example Data Access Object is partly related to a domain and partly to a database.
 

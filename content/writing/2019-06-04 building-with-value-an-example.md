@@ -19,14 +19,14 @@ _I'll use Go as our example language and avoid using things that do too much for
 
 I’ll continue with the example from the previous post, an Issue Tracker.
 
-### The Simplified Process
+### The simplified process
 
 1.  Structure Follows Value: find out what is the most valuable thing to implement right now.
 2.  Spiking: we create a draft of 2–4 changes.
 3.  Gradual Stiffening: build these changes incrementally,
 4.  Cleanup: observe the wholeness and try to notice any small mistakes.
 
-## Structure Follows Value
+## Structure follows value
 
 “What provides most Value in an Issue Tracker that we can implement right now?”
 

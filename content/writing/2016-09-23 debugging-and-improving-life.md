@@ -31,7 +31,7 @@ Sometimes just seeing and accepting your bad parts is sufficient to get out of t
 
 In some cases, the depression is not psychological or related to your daily habits, but rather a physical malfunction. [There are plenty of medical conditions where side-effect is depression.](http://www.alternativementalhealth.com/the-physical-causes-and-solutions-of-depression-2/) Fixing those problems may relieve all depression symptoms. But, even with a physical cause the following tips may improve your state.
 
-## You are Biased
+## You are biased
 
 I guess it’s one of the things you must keep in mind through depression and other intense feelings. You are biased and your brain does not work well and it’s almost impossible to accurately see reality ...
 
@@ -94,7 +94,7 @@ A very good book on how each of these habits work is “The Power of Habit: Why 
 
 It’s important to realize that each of those steps is affected and affects emotions and our internal state. Understanding the pieces helps to figure out what and how to optimally change things.
 
-## Changing Habits
+## Changing habits
 
 When it comes changing your habits, the first instinct is to just throw it all out together and change all the bad behaviors at once -- this is a bad idea for several reasons:
 
@@ -133,7 +133,7 @@ I should still highlight the “Physical” part here. Regular exercise can be a
 
 *If you have trouble with motivation, then games such as Ingress and Pokemon Go may help here. They make you move around and help you keep engaged and focused.*
 
-## Self Doubt
+## Self-doubt
 
 [Self esteem](https://www.youtube.com/watch?v=wC9S_fFMnaU), and its cousins self-doubt, [impostor syndrome](https://www.youtube.com/watch?v=eqhUHyVpAwE), can be very destructive in person’s life. It is the thing that can be the root of many bad habits.
 
@@ -191,7 +191,7 @@ Every week a little better and every year better. There will be worse days there
 
 ---
 
-## Recommended Materials:
+## Recommended materials
 
 Now I’m not saying these are the best books for you, people vary... but these books have decent amount of actual research backing them, compared to the usual “self-help” books.
 

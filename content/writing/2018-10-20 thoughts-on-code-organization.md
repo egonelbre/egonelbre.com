@@ -35,7 +35,7 @@ One important implication of this is, that when we make something easier, someth
 
 {{< figure src="/_images/code-organization/pieces-pile.jpg" >}}
 
-## No Organization
+## No organization
 
 What does disorganized mean? It’s easy to state that something is disorganized, but how do we know whether something is organized?
 
@@ -83,7 +83,7 @@ It might be easy to forget that types serve as a way to organize code. Things de
 
 {{< figure src="/_images/code-organization/canonical-layout.jpg" >}}
 
-## Canonical Layout
+## Canonical layout
 
 One of the most obvious ways of organizing things is the same way as everyone else does. This gives rise to structures that look very similar to each other.
 
@@ -99,7 +99,7 @@ Often there are reasons why something ended up being named like the way it did. 
 
 {{< figure src="/_images/code-organization/by-technology.jpg" >}}
 
-## Group by Dependency or Technology
+## Group by dependency or technology
 
 Separating things by having a common dependency is another easy way of categorizing.
 
@@ -111,7 +111,7 @@ This clear separation might end up with more lines of code compared to using thi
 
 {{< figure src="/_images/code-organization/by-team.jpg" >}}
 
-## Group by Team
+## Group by team
 
 > “organizations which design systems  ... are constrained to produce designs which are copies of the communication structures of these organizations.”
 > -- M. Conway
@@ -124,7 +124,7 @@ A change in the model often propagates through all of the groups. This increases
 
 {{< figure src="/_images/code-organization/by-use.jpg" >}}
 
-## Group by Use
+## Group by use
 
 A grouping that focuses on usability is “group things that are used together”. Sometimes it is difficult to define a single clear grouping other than these things are used together.
 
@@ -134,7 +134,7 @@ Effectively these groups are _toolboxes_ that you can use. The problem with such
 
 {{< figure src="/_images/code-organization/by-connections.jpg" >}}
 
-## Group by Connections
+## Group by connections
 
 One similar approach to grouping by use, is grouping by connections. We can see this in abundance when looking at declarations of classes and it’s methods.
 
@@ -146,7 +146,7 @@ The problem with this approach is similar to grouping by use. Commonly used stru
 
 {{< figure src="/_images/code-organization/by-classification.jpg" >}}
 
-## Group by Classification
+## Group by classification
 
 Grouping by classification is about organizing things based on the function that things serve in a bigger picture.
 
@@ -168,7 +168,7 @@ The classification problem can also happen with inheritance. [“Evolve Your Hie
 
 {{< figure src="/_images/code-organization/by-feature.jpg" >}}
 
-## Group by Feature
+## Group by feature
 
 Instead of thinking in terms of classification we can also think of features that work together.
 
@@ -188,7 +188,7 @@ This approach also has problems when prototyping, when you are still figuring ou
 
 {{< figure src="/_images/code-organization/by-value.jpg" >}}
 
-## Group by Value
+## Group by value
 
 In all of the previous groupings we have discussed pros and cons of different approaches. “Group by Value” can be seen as an mix of all them.
 

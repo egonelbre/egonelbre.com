@@ -33,7 +33,7 @@ It’s hard to come up with a solution for a problem that you don’t know. Be s
 
 
 
-## Unknown Premise
+## Unknown premise
 
 This happens when people argue for a specific solution. They try to show their solution in the best light possible:
 
@@ -60,7 +60,7 @@ Facilitated code makes more difficult to analyse the solution. It’s also not a
 
 
 
-## Learning Without Context
+## Learning without context
 
 Way too often we try to take shortcuts when learning things:
 

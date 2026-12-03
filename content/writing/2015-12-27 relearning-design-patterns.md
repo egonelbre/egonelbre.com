@@ -21,7 +21,7 @@ But if you are too lazy, the following will hopefully give the essence of patter
 
 
 
-## A Rule
+## A rule
 
 Let’s start with something easier, a single rule: “When X then do Y”. One of such nice rule is the [Dragon curve](https://en.wikipedia.org/wiki/Dragon_curve): “Make a 90 ° bend in each line segment”. Here is how it will evolve:
 
@@ -134,7 +134,7 @@ This doesn’t mean everyone has a “perfect pattern language”, they might co
 
 
 
-## The Things I Missed and Forgot
+## The things I missed and forgot
 
 Now you might be excited and want to exclaim your newfound knowledge. I want to remind you, this is only two pages of text whereas “The Timeless Way of Building” and “A Pattern Language” are together 1723 pages. It’s a very safe bet that I haven’t covered the topic completely or that I misunderstood some parts. _This reminds me, I should reread “The Timeless Way of Building”_
 

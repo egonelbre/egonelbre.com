@@ -23,7 +23,7 @@ But I digress; this unclear "technical debt" metaphor has caused bad decisions i
 Before we get to tackle ***technical debt***, we need to take a slight detour.
 
 
-## Quality and Effort
+## Quality and effort
 
 The first problem we need to tackle is ***quality***. When we are talking about code quality, we usually have the following things in mind:
 
@@ -174,7 +174,7 @@ Beginner programmers seem to overestimate the "ideal effort" for newer framework
 
 Overall we can state that the less familiar you are with a codebase, system, tool, the higher your bias can be. The bias can be either positive or negative.
 
-## Technical Debt by Ward Cunningham
+## Technical debt by Ward Cunningham
 
 Initially, when Ward Cunningham came up with the metaphor, he only had the "code mismatching business ideas" in mind. He was more precise in its formulation than people know.
 
@@ -206,7 +206,7 @@ Overall, a [rewrite should be the last resort](https://www.joelonsoftware.com/20
 
 Prefer refactoring over rewriting and see "Working Effectively with Legacy Code" by Michael C. Feathers for more recommendations.
 
-### Continuous Learning
+### Continuous learning
 
 One good way to prevent "technical debt" is to ensure that the developers have a scheduled time to learn about coding and the business. The more the developers know how to do things, the fewer surprises they get about their system. There are many ways to implement these in a company - 20% projects, hack weeks, book clubs, regular presentations by other people.
 
@@ -216,7 +216,7 @@ Finally, a good strategy is to ask for help and guidance. There are plenty of ex
 
 When we learn new things, it'll actually end up increasing "technical debt" because it lowers the "ideal effort,"… but it will also mean that programmers are more likely to write code that is nearer to that "ideal effort."
 
-### Code Reviews
+### Code reviews
 
 Code reviews significantly help disseminate understanding about the system and learn early about things that could be better.
 
